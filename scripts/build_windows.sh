@@ -307,6 +307,8 @@ function build_python () {
   cd ${BUILDDIR}
 
   ${WORKDIR}/pyclean -v ${python_install_dir}
+  # Strip setuptools/pkg_resources tests + egg data and fail if any path risks exceeding MAX_PATH
+  python3 ${WORKDIR}/scripts/trim_site_packages.py ${python_install_dir}
   mv ${python_install_dir} python-${DISTRIBUTION}-${python_distro_ver}-${PLATFORM}-${ARCH}
   tar -czf ${WORKDIR}/python-${DISTRIBUTION}-${python_distro_ver}-${PLATFORM}-${ARCH}.tar.gz python-${DISTRIBUTION}-${python_distro_ver}-${PLATFORM}-${ARCH}
   7z.exe a ${WORKDIR}/python-${DISTRIBUTION}-${python_distro_ver}-${PLATFORM}-${ARCH}.zip python-${DISTRIBUTION}-${python_distro_ver}-${PLATFORM}-${ARCH}
