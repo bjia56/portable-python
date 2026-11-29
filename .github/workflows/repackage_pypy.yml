@@ -109,7 +109,7 @@ jobs:
           - arch: x86_64
             runner: macos-15-intel
           - arch: aarch64
-            runner: macos-14
+            runner: macos-15
 
     steps:
       - name: Checkout

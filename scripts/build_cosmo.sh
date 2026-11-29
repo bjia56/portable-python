@@ -144,7 +144,8 @@ function build_headless_deps () {
   maybe_patch bzip2-1.0.8
   mkdir build
   cd build
-  cmake .. -DCMAKE_INSTALL_PREFIX:PATH=${DEPSDIR} -DCMAKE_C_COMPILER=${CC} -DCMAKE_CXX_COMPILER=${CXX} -DCMAKE_CXX_FLAGS="${CXXFLAGS}" -DCMAKE_AR=${AR}
+  # commontk/bzip2 declares cmake_minimum_required < 3.5, which CMake 4+ rejects
+  cmake .. -DCMAKE_INSTALL_PREFIX:PATH=${DEPSDIR} -DCMAKE_C_COMPILER=${CC} -DCMAKE_CXX_COMPILER=${CXX} -DCMAKE_CXX_FLAGS="${CXXFLAGS}" -DCMAKE_AR=${AR} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
   make -j4
   make install
   cp .aarch64/libbz2.a ${DEPSDIR}/lib/.aarch64
